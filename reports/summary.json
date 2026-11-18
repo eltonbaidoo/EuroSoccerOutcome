@@ -1,0 +1,60 @@
+{
+  "source_csv_count": 100,
+  "match_count": 36271,
+  "league_counts": {
+    "D1": 6120,
+    "E0": 7600,
+    "F1": 7351,
+    "I1": 7600,
+    "SP1": 7600
+  },
+  "split_counts": {
+    "train": 23738,
+    "test": 7156,
+    "validation": 5377
+  },
+  "class_counts": {
+    "H": 16401,
+    "A": 10578,
+    "D": 9292
+  },
+  "date_min": "2005-07-29",
+  "date_max": "2025-05-25",
+  "unique_team_keys": 205,
+  "raw_source_column_count": 165,
+  "raw_columns_per_file_min": 61,
+  "raw_columns_per_file_max": 120,
+  "odds_column_count": 141,
+  "primary_feature_count": 130,
+  "matrix_column_count_including_missing_flags": 260,
+  "cleaning_events": {
+    "blank_row_removed": 8,
+    "AST_exceeds_AS_both_set_missing": 1
+  },
+  "unclassified_columns": [],
+  "b365_pre_coverage": 36260,
+  "pinnacle_close_coverage": 23485,
+  "non_round_robin_counts": [
+    {
+      "league": "F1",
+      "season": "2019/20",
+      "matches": 279,
+      "round_robin_reference": 380,
+      "delta_vs_round_robin": -101
+    }
+  ],
+  "model_match_count": 36263,
+  "model_split_counts": {
+    "train": 23733,
+    "test": 7153,
+    "validation": 5377
+  },
+  "excluded_match_count": 8,
+  "model_class_counts": {
+    "H": 16399,
+    "A": 10573,
+    "D": 9291
+  },
+  "fixtures_with_a_zero_history_team": 156,
+  "fixtures_with_a_team_under_ten_history_matches": 1541
+}

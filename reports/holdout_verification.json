@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "experiment": "F1 held out",
+  "split_counts": {
+    "train": 18794,
+    "validation": 4338,
+    "test": 1372
+  },
+  "checks": [
+    "no F1 fitting/tuning rows",
+    "only F1 final test rows",
+    "no F1 team vocabulary",
+    "all heldout team IDs unknown",
+    "all transformed values finite"
+  ]
+}

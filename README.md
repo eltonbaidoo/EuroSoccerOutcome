@@ -1,1 +1,73 @@
 # EuroSoccerOutcome
+
+A reproducible data foundation for the supplied **Predicting Soccer Match Outcomes with Neural Networks** proposal. Prepared November 18, 2026. The completed work is data acquisition, cleaning, pre-match feature construction, sequence preparation, quality reporting and experiment setup. Neural models and predictive evaluation remain implementation milestones; no accuracy improvement is claimed.
+
+Start with [the project plan](docs/PROJECT_PLAN.md), [the dataset card](docs/DATASET_CARD.md), and [the quality report](reports/DATA_QUALITY.md). Open `reports/data_quality.html` in a browser for the visual summary. `notebooks/01_data_audit.ipynb` contains the audit and loading walkthrough. Its cells were executed successfully during preparation; outputs are cleared in Git to keep reviews small. Recreate them with `python scripts/run_notebook.py` after the data build.
+
+## Collaborate
+
+Read [AGENTS.md](AGENTS.md) for concise AI-agent rules, [the current handoff](docs/STATUS.md) for the next task, [CONTRIBUTING.md](CONTRIBUTING.md) for the branch/review workflow, and [the rubric checklist](docs/RUBRIC_ALIGNMENT.md) for grading requirements. Work one milestone at a time and agree on scope before launching expensive model searches.
+
+## Set up from GitHub
+
+Python 3.12 was used. Source datasets, model arrays, odds and model weights are intentionally excluded from Git. On a fresh clone:
+
+```sh
+git clone https://github.com/eltonbaidoo/EuroSoccerOutcome.git
+cd EuroSoccerOutcome
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/download.py  # first setup only; respect the source usage policy
+python scripts/pipeline.py
+python scripts/build_reports.py
+python scripts/run_notebook.py
+python -m unittest discover -s tests -v
+```
+
+After the first download, raw files are cached locally. This working clone already has a private ignored cache copied from the completed data preparation; it is not included on GitHub. The pipeline verifies their SHA-256 hashes and performs **no network calls**. It requires all 100 requested CSVs and fails rather than silently accepting a partial download. A fresh first download is `python scripts/download.py`; it retrieves 20 seasonal ZIPs serially, waits at least two seconds between requests, caches everything, and stops on network errors instead of retrying aggressively. Follow the source's current usage policy, limit automated download sessions to at most twice weekly, and do not schedule repeated history downloads. Ordinary rebuilds need no downloads.
+
+## Which files to use
+
+| File | Purpose |
+|---|---|
+| `data/processed/model_inputs.npz` | Finite standardized tabular and sequence arrays; preprocessing fitted on training seasons only |
+| `data/processed/features_prematch.csv` | 130 interpretable numeric features, before imputation/scaling; join only by `match_id` |
+| `data/processed/model_matches.csv` | Model-cohort metadata and labels; **contains post-match columns, never pass the whole table to a model** |
+| `data/processed/matches_clean.csv` | Full cleaned archive, including flagged excluded matches |
+| `data/processed/sequences_raw.npz` | Raw ten-match histories, padding mask, prior match IDs and dates |
+| `data/processed/feature_manifest.json` | Ordered input allowlist, class mapping, Elo settings, fitted scalers, train-only team vocabulary |
+| `data/processed/feature_audit.csv` | Latest history date for each team's features |
+| `data/processed/odds_separate.csv` | All source bookmaker/market fields, kept outside primary inputs |
+| `data/processed/odds_benchmarks.csv` | Separately normalized Bet365 pre-closing and Pinnacle closing probabilities; missing stays missing |
+| `data/processed/split_assignments.csv` | Model-cohort chronological partitions and COVID-season flag |
+| `data/raw/download_manifest.json` | Download URLs, archive members, sizes, UTC timestamps and checksums |
+| `reports/source_schema.csv` | Every source column's availability and role for every league-season |
+| `reports/excluded_matches.csv` | Conservative exclusions and reasons |
+
+Load without pickle:
+
+```python
+import numpy as np
+z = np.load('data/processed/model_inputs.npz', allow_pickle=False)
+train = z['split'] == 'train'
+X_train, y_train = z['X'][train], z['y'][train]
+# y: H=0, D=1, A=2. Team IDs: unknown=0; home then away.
+# Sequences: N x 2 teams x 10 past matches x 10 channels.
+# Use sequence_mask for padding and sequence_observed for missing measurements.
+```
+
+Every numeric feature is explicitly engineered. Odds, current-match goals, shots, final/half-time results, source row numbers, match IDs and split labels never enter `X`. Missingness flags double the matrix width to 260. Team IDs are separate for embedding models. Histories span seasons but only include earlier retained top-flight matches; rest means days since the last such match, not all-competition recovery time.
+
+## New folds and league holdouts
+
+Do **not** reuse the pre-fitted main arrays for cross-validation. Refit preprocessing and the vocabulary for each training cohort:
+
+```sh
+python scripts/prepare_experiment.py --holdout-league F1 --output experiments/holdout_F1
+python scripts/prepare_experiment.py --train-end 2012 --validation-start 2013 --validation-end 2013 --test-start 2014 --test-end 2014 --output experiments/fold_2013
+```
+
+The second command creates an optional 2014 monitoring partition; tune only on its 2013 validation rows when using the expanding development folds. The final 2021/22-2024/25 test set remains untouched by model selection. Holdout mode trains/tunes on four leagues and tests only the held-out league in the final test period. Earlier target-league match history is allowed as information known at forecast time, but never fits model weights, scaler statistics or team embeddings.
+
+See `docs/USAGE_AND_PROVENANCE.md` for source attribution and reuse limits. No open redistribution license was found on the reviewed pages. Keep downloaded records private to this academic project; public repositories can contain scripts and aggregate reports rather than republishing third-party records.

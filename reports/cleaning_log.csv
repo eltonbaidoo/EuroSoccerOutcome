@@ -1,0 +1,10 @@
+source_file,source_row,reason
+data/raw/csv/1213/I1.csv,382,blank_row_removed
+data/raw/csv/1213/I1.csv,383,blank_row_removed
+data/raw/csv/1213/I1.csv,384,blank_row_removed
+data/raw/csv/1314/F1.csv,382,blank_row_removed
+data/raw/csv/1415/E0.csv,382,blank_row_removed
+data/raw/csv/1415/I1.csv,382,blank_row_removed
+data/raw/csv/1516/F1.csv,382,blank_row_removed
+data/raw/csv/1516/I1.csv,382,blank_row_removed
+data/raw/csv/2122/E0.csv,10,AST_exceeds_AS_both_set_missing

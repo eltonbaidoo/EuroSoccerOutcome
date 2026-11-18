@@ -1,0 +1,4 @@
+split,matches,first_date,last_date
+test,7156,2021-08-06,2025-05-25
+train,23738,2005-07-29,2018-05-20
+validation,5377,2018-08-10,2021-05-23

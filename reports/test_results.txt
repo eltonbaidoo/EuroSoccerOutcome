@@ -1,0 +1,17 @@
+test_all_history_precedes_fixture_and_matches_source (test_pipeline.BuiltDataTests.test_all_history_precedes_fixture_and_matches_source) ... ok
+test_inputs_are_aligned_finite_and_odds_free (test_pipeline.BuiltDataTests.test_inputs_are_aligned_finite_and_odds_free) ... ok
+test_splits_are_strictly_chronological (test_pipeline.BuiltDataTests.test_splits_are_strictly_chronological) ... ok
+test_train_only_team_vocabulary_and_scaler (test_pipeline.BuiltDataTests.test_train_only_team_vocabulary_and_scaler) ... ok
+test_append_future_match_does_not_change_past (test_pipeline.TemporalTests.test_append_future_match_does_not_change_past) ... ok
+test_current_and_future_results_cannot_change_earlier_features (test_pipeline.TemporalTests.test_current_and_future_results_cannot_change_earlier_features) ... ok
+test_input_row_order_does_not_matter (test_pipeline.TemporalTests.test_input_row_order_does_not_matter) ... ok
+test_odds_cannot_affect_features_or_sequences (test_pipeline.TemporalTests.test_odds_cannot_affect_features_or_sequences) ... ok
+test_odds_invalid_prices_missing_and_probabilities_normalized (test_pipeline.TemporalTests.test_odds_invalid_prices_missing_and_probabilities_normalized) ... ok
+test_preprocessing_ignores_validation_and_test (test_pipeline.TemporalTests.test_preprocessing_ignores_validation_and_test) ... ok
+test_rolling_values_and_rest (test_pipeline.TemporalTests.test_rolling_values_and_rest) ... ok
+test_same_day_result_excluded_even_if_same_team_appears_twice (test_pipeline.TemporalTests.test_same_day_result_excluded_even_if_same_team_appears_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.737s
+
+OK

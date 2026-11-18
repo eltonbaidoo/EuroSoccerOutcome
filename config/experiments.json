@@ -1,0 +1,18 @@
+{
+  "seed_list": [42, 123, 2026],
+  "class_order": ["H", "D", "A"],
+  "main": {"train_season_start": [2005, 2017], "validation_season_start": [2018, 2020], "test_season_start": [2021, 2024]},
+  "expanding_development_folds": [
+    {"train_end": 2012, "validate": 2013},
+    {"train_end": 2013, "validate": 2014},
+    {"train_end": 2014, "validate": 2015},
+    {"train_end": 2015, "validate": 2016},
+    {"train_end": 2016, "validate": 2017}
+  ],
+  "holdout_leagues": ["E0", "D1", "I1", "SP1", "F1"],
+  "covid_seasons": [2019, 2020],
+  "primary_selection_metric": "multiclass_log_loss",
+  "main_inputs_include_odds": false,
+  "implemented": "download, clean, feature construction, sequence export, preprocessing, split generation, reports and audits",
+  "not_implemented": "fitted predictive models, calibration, experimental scores, SHAP, Kaggle evaluation"
+}
