@@ -1,0 +1,109 @@
+{
+  "experiment": "project_update_fixed_baselines",
+  "class_order": [
+    "H",
+    "D",
+    "A"
+  ],
+  "train_seasons": "2005/06-2017/18",
+  "validation_seasons": "2018/19-2019/20",
+  "training_matches": 23733,
+  "validation_matches": 3551,
+  "calibration_season_2020_evaluated": false,
+  "final_test_evaluated": false,
+  "feature_count": 260,
+  "primary_inputs_include_odds": false,
+  "configuration": {
+    "C": 1.0,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "class_weight": null,
+    "random_state": 42,
+    "tol": 0.0001,
+    "max_iter": 2000
+  },
+  "attempts": [
+    {
+      "max_iter": 2000,
+      "iterations": 290,
+      "converged": true
+    }
+  ],
+  "fit_and_predict_seconds": 1.6375259580090642,
+  "training_class_counts": [
+    10987,
+    6119,
+    6627
+  ],
+  "validation_class_counts": [
+    1578,
+    892,
+    1081
+  ],
+  "smoothed_training_prior": [
+    0.46292551398719245,
+    0.25783619817997977,
+    0.2792382878328278
+  ],
+  "validation_metrics": {
+    "always_home": {
+      "accuracy": 0.4443818642635877,
+      "macro_f1": 0.2051082082277247,
+      "log_loss": null,
+      "brier": null,
+      "rps": null
+    },
+    "training_frequency": {
+      "accuracy": 0.4443818642635877,
+      "macro_f1": 0.2051082082277247,
+      "log_loss": 1.0710851423519785,
+      "brier": 0.6477747131540476,
+      "rps": 0.22981682080846932
+    },
+    "logistic_regression": {
+      "accuracy": 0.5257673894677556,
+      "macro_f1": 0.39322373963993923,
+      "log_loss": 0.9825813965470349,
+      "brier": 0.5841306786603035,
+      "rps": 0.19969830449279635
+    }
+  },
+  "logistic_training_metrics": {
+    "accuracy": 0.5240382589643113,
+    "macro_f1": 0.3866084092592846,
+    "log_loss": 0.981437864559114,
+    "brier": 0.5853523917280101,
+    "rps": 0.1985822185562669
+  },
+  "logistic_validation_by_season": {
+    "2018": {
+      "accuracy": 0.5235487404162102,
+      "macro_f1": 0.3948315608709951,
+      "log_loss": 0.9759687472650229,
+      "brier": 0.5793836888660673,
+      "rps": 0.19586637969361162
+    },
+    "2019": {
+      "accuracy": 0.5281159420289855,
+      "macro_f1": 0.3913165736663082,
+      "log_loss": 0.9895812212362833,
+      "brier": 0.58915560814684,
+      "rps": 0.20375459126573045
+    }
+  },
+  "metric_conventions": {
+    "log_loss": "natural logarithm; true probability clipped at 1e-15",
+    "brier": "sum of three squared errors, range 0-2",
+    "rps": "mean of two cumulative squared errors, H/D/A order",
+    "macro_f1": "mean across all 3 labels, undefined class F1=0"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.7.2"
+  },
+  "inputs_sha256": "a50ccabd732a9177b99c8027182076320e31e297d38468e917b732d0d4c5247d",
+  "feature_manifest_sha256": "204fd8e5d5f23b22d7275bd7fab9bfd9f265e4a6ab575e012142288d89f2fec5"
+}

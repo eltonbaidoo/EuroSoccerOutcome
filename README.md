@@ -1,6 +1,6 @@
 # EuroSoccerOutcome
 
-A reproducible data foundation for the supplied **Predicting Soccer Match Outcomes with Neural Networks** proposal. Prepared November 18, 2026. The completed work is data acquisition, cleaning, pre-match feature construction, sequence preparation, quality reporting and experiment setup. Neural models and predictive evaluation remain implementation milestones; no accuracy improvement is claimed.
+A reproducible data foundation for the supplied **Predicting Soccer Match Outcomes with Neural Networks** proposal. Prepared November 18, 2026. The completed work is data acquisition, cleaning, pre-match feature construction, sequence preparation, quality reporting and experiment setup. A fixed logistic-regression baseline now achieves 52.58% development-validation accuracy (2018/19-2019/20), compared with 44.44% for always-home prediction. Neural models and final-test evaluation remain implementation milestones.
 
 Start with [the project plan](docs/PROJECT_PLAN.md), [the dataset card](docs/DATASET_CARD.md), and [the quality report](reports/DATA_QUALITY.md). Open `reports/data_quality.html` in a browser for the visual summary. `notebooks/01_data_audit.ipynb` contains the audit and loading walkthrough. Its cells were executed successfully during preparation; outputs are cleared in Git to keep reviews small. Recreate them with `python scripts/run_notebook.py` after the data build.
 
@@ -17,7 +17,7 @@ git clone https://github.com/eltonbaidoo/EuroSoccerOutcome.git
 cd EuroSoccerOutcome
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-modeling.txt
 python scripts/download.py  # first setup only; respect the source usage policy
 python scripts/pipeline.py
 python scripts/build_reports.py
@@ -71,3 +71,15 @@ python scripts/prepare_experiment.py --train-end 2012 --validation-start 2013 --
 The second command creates an optional 2014 monitoring partition; tune only on its 2013 validation rows when using the expanding development folds. The final 2021/22-2024/25 test set remains untouched by model selection. Holdout mode trains/tunes on four leagues and tests only the held-out league in the final test period. Earlier target-league match history is allowed as information known at forecast time, but never fits model weights, scaler statistics or team embeddings.
 
 See `docs/USAGE_AND_PROVENANCE.md` for source attribution and reuse limits. No open redistribution license was found on the reviewed pages. Keep downloaded records private to this academic project; public repositories can contain scripts and aggregate reports rather than republishing third-party records.
+
+## Reproduce the November 18 project update
+
+With cached model inputs and Python 3.12, install `requirements-modeling.txt`, then run:
+
+```sh
+python scripts/train_baselines.py
+python scripts/build_project_update.py
+python -m unittest discover -s tests -v
+```
+
+The baseline run fits 2005/06-2017/18 and evaluates only 2018/19-2019/20; 2020/21 calibration and the final test remain unevaluated. The report builder requires `pdflatex` and generates a self-contained `.tex` under `output/latex/` and a two-page PDF under `output/pdf/`. All outputs, predictions and weights remain local. `reports/baselines/metrics.json` records metrics/configuration/input hashes; `requirements-lock.txt` records the full training environment. See `docs/PROJECT_UPDATE_REVIEW.md` for the writing review and prompt-injection inspection findings. The existing data-readiness dashboard describes the earlier M0 snapshot; the new baseline report is the current training evidence.

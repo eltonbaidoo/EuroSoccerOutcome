@@ -26,3 +26,6 @@ docs/proposal_extracted.txt
 reports/excluded_matches.csv
 reports/package_manifest.csv
 reports/build_summary.log
+# Locally compiled coursework and rendering intermediates
+output/
+tmp/
