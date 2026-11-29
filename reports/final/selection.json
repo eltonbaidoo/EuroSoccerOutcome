@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29",
+  "config": {
+    "epochs": 100,
+    "patience": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "mlp_widths": [
+      128,
+      64
+    ],
+    "gru_width": 32,
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "selected_mlp_variant": "plain",
+  "selected_neural": [
+    "mlp_plain_42",
+    "mlp_plain_123",
+    "mlp_plain_2026",
+    "gru_42",
+    "gru_123",
+    "gru_2026"
+  ],
+  "representative_seed": 42,
+  "ablation": "mlp_no_shots_42",
+  "classical": [
+    "logistic",
+    "elo",
+    "training_frequency",
+    "always_home"
+  ],
+  "selection_rule": "Lowest mean uncalibrated development log loss across three MLP seeds; GRU architecture fixed.",
+  "calibration_rule": "Per-neural-run scalar temperature on 2020/21, bounded exp(-3) to exp(3), identity fallback.",
+  "test_policy": "One final fixed comparison; no tuning after test results.",
+  "counts": {
+    "train": 23733,
+    "development": 3551,
+    "calibration": 1826,
+    "test": 7153
+  },
+  "input_sha256": "a50ccabd732a9177b99c8027182076320e31e297d38468e917b732d0d4c5247d",
+  "manifest_sha256": "204fd8e5d5f23b22d7275bd7fab9bfd9f265e4a6ab575e012142288d89f2fec5",
+  "checkpoint_sha256": {
+    "mlp_plain_42": "b14aedb4179726ccc30d1094e0935e55739789c5f12482f617710bce017469f8",
+    "mlp_plain_123": "aa01843ff2df25a65efd196634fcd3250a5fb1071264a856cc997172617e5dde",
+    "mlp_plain_2026": "ab7a64833eb2ecf84a655ffe254d8b32ecdb3475aef6090d08b731d327ac804c",
+    "gru_42": "fda22dd4f558377fbe7a77ab6d32617b407df198f59fb5e7c6a0e42d192b05d6",
+    "gru_123": "6afc923c566132926d7a95e1d8ccafa2c836dc50b60d92847ba72130cb03bb81",
+    "gru_2026": "c8f72f57b323c4de116447c161fa22897294dd9f045e65eafac2056ece532250"
+  },
+  "classical_sha256": {
+    "logistic": "ca83a30f5dbfb5ec64fb937492a0831e07405e4c5b5adf87bd9281869dedcc86",
+    "elo": "6a90ca180d78db8cc634377c4f16831acc3e5c2b7d1eac6007659f1c20e151ab"
+  },
+  "prior": [
+    0.46292551398719245,
+    0.25783619817997977,
+    0.2792382878328278
+  ],
+  "final_test_evaluated": false,
+  "omitted": [
+    "XGBoost",
+    "team embeddings",
+    "expanding folds",
+    "held-out-league retraining",
+    "COVID-history rebuild",
+    "burn-in sensitivity"
+  ]
+}
