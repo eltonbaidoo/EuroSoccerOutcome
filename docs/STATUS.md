@@ -20,6 +20,8 @@ The latest saved model evidence remains the November 18 baseline run. No complet
 
 ## Next task
 
+Follow `docs/COMPLETION_PLAN.md` for the ordered completion gates, frozen evaluation contract, deadline fallback and final artifacts. The plan is prepared; its remaining experiments have not yet been run.
+
 Implement MLP training using the same information contract, with dropout/regularization and early stopping on development validation loss. Compare class-wise results, especially draw recall, and weighted versus unweighted training without spending the reserved calibration/final-test periods. The Elo-only fitted baseline, market comparison, GRU and broader robustness analyses remain future work.
 
 ## Reproduction
