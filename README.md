@@ -2,6 +2,8 @@
 
 A reproducible soccer forecasting study by Elton Baidoo and Raymond Owusu-Ansah, completed November 29, 2026. The core study includes a five-league data pipeline, classical baselines, three-seed MLP and GRU experiments, temperature scaling, and a frozen final-test comparison. Logistic regression achieves 53.32% final-test accuracy; MLP and GRU average 52.81% and 52.94%. The study does not establish a clear neural advantage. Odds remain separate from primary model inputs.
 
+**Jupyter notebook:** Open `notebooks/00_complete_project.ipynb` for the whole workflow, saved results, figures and document building. Install `requirements-notebook.txt` and select the repository `.venv` kernel. Expensive reruns are disabled by default.
+
 **Start here:** [run/view the completed study](docs/FINAL_RUN.md), [final comparison](reports/final/comparison.csv), [current status](docs/STATUS.md), and [presentation notes](docs/PRESENTATION_NOTES.md). Final paper and slides are generated locally with `python scripts/build_final_report.py`; code, aggregate evidence and figures are versioned. The repository remains private by request.
 
 Start with [the project plan](docs/PROJECT_PLAN.md), [the dataset card](docs/DATASET_CARD.md), and [the quality report](reports/DATA_QUALITY.md). Open `reports/data_quality.html` in a browser for the visual summary. `notebooks/01_data_audit.ipynb` contains the audit and loading walkthrough. Its cells were executed successfully during preparation; outputs are cleared in Git to keep reviews small. Recreate them with `python scripts/run_notebook.py` after the data build.
