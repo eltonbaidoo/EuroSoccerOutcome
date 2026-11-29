@@ -13,7 +13,7 @@ Updated November 29, 2026. Authors: Elton Baidoo and Raymond Owusu-Ansah. Branch
 - Market benchmark: Bet365 pre-closing 0.9689 log loss on 7,152 complete rows; Pinnacle closing 0.9660 on 7,153 rows. Model comparisons use identical respective cohorts and disclose quote timing.
 - Evidence: per-run configs/curves, calibration, common-odds comparisons, class/season/league metrics, date-block intervals and development permutation importance under `reports/final/`.
 - Verification: 27 tests pass without skips in the data-backed local run, including independent saved-prediction metric checks.
-- Delivery: eight-page final report and ten-slide presentation with editable LaTeX under `output/`; rendered and inspected. Both authors included; no em dashes. Builders, aggregate evidence and figures are versioned. `docs/FINAL_RUN.md` explains reproduction and `docs/PRESENTATION_NOTES.md` supports delivery.
+- Delivery: nine-page final report and eleven-slide presentation with editable LaTeX under `output/`; rendered and inspected. Both authors included; no em dashes. Builders, aggregate evidence and figures are versioned. `docs/FINAL_RUN.md` explains reproduction and `docs/PRESENTATION_NOTES.md` supports delivery.
 
 ## Explicit scope reductions
 

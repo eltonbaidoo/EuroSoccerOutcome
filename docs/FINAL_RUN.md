@@ -1,6 +1,6 @@
 # Run and reproduce the completed study
 
-The completed paper is `output/pdf/CSC461_Final_Report.pdf`; the ten-slide presentation is `output/pdf/CSC461_Final_Presentation.pdf`. Their editable sources are in `output/latex/`. Compiled coursework stays local; the builder, aggregate evidence and figures are shared in GitHub. Elton Baidoo and Raymond Owusu-Ansah are credited. The repository remains private at the user's request.
+The completed paper is `output/pdf/CSC461_Final_Report.pdf`; the eleven-slide presentation is `output/pdf/CSC461_Final_Presentation.pdf`. Their editable sources are in `output/latex/`. Compiled coursework stays local; the builder, aggregate evidence and figures are shared in GitHub. Elton Baidoo and Raymond Owusu-Ansah are credited. The repository remains private at the user's request.
 
 ## View the results without retraining
 

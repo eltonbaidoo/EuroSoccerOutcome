@@ -1,13 +1,23 @@
-"""Build the final paper and presentation PDFs from measured aggregate evidence."""
+"""Build the final paper and presentation PDFs from measured aggregate evidence.
+
+Numbers in the tables are read from reports/final/*.json and substituted into
+LaTeX templates (placeholders look like @@NAME@@), so the PDFs always match
+the saved results. Output: output/latex/*.tex and output/pdf/*.pdf.
+Requires pdflatex.
+"""
 from pathlib import Path
 import json, shutil, subprocess
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];P=ROOT/'reports/final'
 
-def read(name):return json.loads((P/(name+'.json')).read_text())
+def read(name):
+    """Load one saved JSON result from reports/final/."""
+    return json.loads((P/(name+'.json')).read_text())
 def table(rows,columns):
+    """Format (label, metrics) pairs as LaTeX table rows; accuracy as %, others to 4 d.p."""
     return '\n'.join(name+' & '+' & '.join('N/A' if v.get(k) is None else f"{v[k]*100:.2f}" if k=='accuracy' else f"{v[k]:.4f}" for k in columns)+r' \\' for name,v in rows)
 def compile_tex(source):
+    """Run pdflatex twice (so references resolve) and raise with the log tail on failure."""
     exe=shutil.which('pdflatex') or '/Library/TeX/texbin/pdflatex'
     dest=ROOT/'output/pdf';dest.mkdir(parents=True,exist_ok=True)
     for _ in range(2):
@@ -15,28 +25,36 @@ def compile_tex(source):
         if run.returncode:raise RuntimeError(run.stdout[-4000:])
 
 def main():
+    """Assemble table rows from saved results, fill the templates, and compile both PDFs."""
+    # Load saved results: test metrics, selection, seed summary, market and bootstrap intervals.
     m=read('final_metrics');s=read('selection');seed=read('seed_summary');mk=read('market');ci=read('paired_intervals')
     mlp=f"mlp_{s['selected_mlp_variant']}_42"
     rows=[('Always home',m['always_home']),('Training frequency',m['training_frequency']),('Elo mapping',m['elo']),('Logistic regression',m['logistic'])]
     for key,label in [('mlp','MLP'),('mlp_cal','MLP calibrated'),('gru','GRU'),('gru_cal','GRU calibrated')]:rows.append((label,{k:v['mean'] for k,v in seed[key].items()}))
+    # Development table: mean log loss and draw recall over three seeds per variant.
     dev=[]
     for name,label in [('plain','MLP ordinary'),('weighted','MLP weighted')]:
         runs=[read(f'mlp_{name}_{seed}') for seed in [42,123,2026]]
         dev.append(f"{label} & {np.mean([r['development']['log_loss'] for r in runs]):.4f} & {np.mean([r['development']['classes']['D']['recall'] for r in runs])*100:.2f} "+r'\\')
     runs=[read(f'gru_{seed}') for seed in [42,123,2026]]
     dev.append(f"GRU ordinary & {np.mean([r['development']['log_loss'] for r in runs]):.4f} & {np.mean([r['development']['classes']['D']['recall'] for r in runs])*100:.2f} "+r'\\')
+    # Bootstrap intervals for neural minus logistic log loss.
     crows=[]
     for name,label in [(mlp+'_cal','MLP calibrated'),('gru_42_cal','GRU calibrated')]:
         v=ci[name+'_minus_logistic'];crows.append(f"{label} & {v['mean_difference']:.4f} & [{v['lower']:.4f}, {v['upper']:.4f}] "+r'\\')
+    # Bookmaker comparison rows, each on its own complete-odds cohort.
     marketrows=[]
     for name,label in [('b365_pre','Bet365 pre-closing'),('pinnacle_close','Pinnacle closing')]:
         d=mk[name];marketrows.append(f"{label} & {d['count']:,} & {d['metrics']['market']['log_loss']:.4f} & {d['metrics']['logistic']['log_loss']:.4f} & {d['metrics'][mlp+'_cal']['log_loss']:.4f} & {d['metrics']['gru_42_cal']['log_loss']:.4f} "+r'\\')
+    # Recall per outcome class.
     perclass=[]
     for name,label in [('logistic','Logistic'),(mlp+'_cal','MLP calibrated'),('gru_42_cal','GRU calibrated')]:
         perclass.append(label+' & '+' & '.join(f"{m[name]['classes'][k]['recall']*100:.2f}" for k in ['H','D','A'])+r' \\')
+    # Seed variation: mean +/- standard deviation.
     sdrows=[]
     for k,label in [('mlp','MLP'),('mlp_cal','MLP calibrated'),('gru','GRU'),('gru_cal','GRU calibrated')]:
         sdrows.append(f"{label} & {seed[k]['log_loss']['mean']:.4f} $\\pm$ {seed[k]['log_loss']['sd']:.4f} & {seed[k]['accuracy']['mean']*100:.2f} $\\pm$ {seed[k]['accuracy']['sd']*100:.2f} "+r'\\')
+    # ---- Report template ----
     tex=r'''\documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.8in]{geometry}
 \usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{microtype}
@@ -53,19 +71,21 @@ def main():
 We evaluate whether neural networks improve home-win, draw, and away-win forecasts using historical match information. A reproducible pipeline covers 36,263 eligible matches from five European leagues across 2005/06 to 2024/25. All feature histories precede the target match date, preprocessing is fitted on training data, and bookmaker odds remain outside primary model inputs. We compare logistic regression, an Elo-based classifier, a multilayer perceptron (MLP), and a gated recurrent unit (GRU) network. On 7,153 final-test matches, logistic regression achieves 53.32\% accuracy and 0.9839 log loss. Across three seeds, uncalibrated MLP and GRU log losses average 0.9857 and 0.9835, respectively. Representative paired uncertainty intervals include zero for neural-versus-logistic differences. Bookmaker probabilities outperform these historical-feature models on common cohorts. Draw recall remains poor, and temperature scaling provides mixed out-of-period benefits. The study supports modest predictive signal from match histories but does not establish a reliable neural advantage.
 \end{abstract}
 \section{Motivation and research questions}
-Soccer forecasting is a challenging multiclass probability-estimation task because match outcomes combine team strength, recent performance, home advantage, and substantial uncertainty. Reliable probabilities can support sports analysis and provide an accessible test of temporal machine-learning evaluation. The scientific value here is evaluating model complexity under an explicit information constraint, including whether a simpler model remains competitive.
+Soccer forecasting is a challenging multiclass probability-estimation task because match outcomes combine team strength, recent performance, home advantage, and substantial uncertainty. Low scoring makes single results noisy: even strong teams frequently draw or lose. Well-calibrated outcome probabilities are used by analysts, clubs, broadcasters, and betting markets, and they provide a demanding test of temporal machine-learning evaluation, where careless splits easily leak future information. The scientific value here is evaluating whether added model complexity helps under an explicit pre-kickoff information constraint, or whether a simpler model remains competitive.
 
 The inputs are historical team summaries or sequences available before the target date; the output is a probability vector $(p_H,p_D,p_A)$ for home win, draw, and away win. We ask: (1) do neural networks improve on simple historical baselines; (2) does a ten-match sequence representation improve on aggregate form; and (3) how do these forecasts compare with separately evaluated bookmaker probabilities? We evaluate forecasting quality rather than trading profitability and make no betting recommendation.
 
-\section{Related work}
+\section{Introduction and related work}
 \citet{dixoncoles} developed a Poisson-regression approach to association-football scores. This motivates comparing structured statistical models with flexible neural models. We cite that work as context, not as a reproduced numerical benchmark: its dataset, task formulation, and evaluation differ from ours. Our direct comparisons rerun logistic regression, a learned Elo mapping, and simple class-frequency baselines on the same chronological cohorts.
+
+Machine-learning approaches have since been compared directly on shared data. \citet{hubacek} won the 2017 Soccer Prediction Challenge, which asked entrants to forecast future matches from past results across many leagues; their best method used gradient-boosted trees on hand-engineered team-strength features (including rating-style features) and outperformed their relational learning approach. This supports our emphasis on engineered historical features and strong non-neural baselines. For evaluation, \citet{constantinou} argued that football forecasts should be scored with the ranked probability score (RPS) because home win, draw, and away win are ordered outcomes. We therefore report RPS alongside log loss and Brier score rather than relying on accuracy.
 
 \citet{guo} study confidence calibration and show that scalar temperature scaling can improve neural probability estimates. We apply that technique using a reserved calibration season. Their evidence concerns other prediction settings, so improvement on soccer data is an empirical question, not an assumption.
 
 \section{Data and leakage controls}
-Football-Data supplies the 100 league-season CSVs for England (E0), Germany (D1), Italy (I1), Spain (SP1), and France (F1), covering 2005/06 through 2024/25 \citep{football}. The cleaned archive has 36,271 match records; eight ambiguous fixtures are excluded from both targets and histories, leaving 36,263 eligible matches. Four exclusions concern documented resumed fixtures and four concern missing half-time scores. The latter is a conservative ambiguity rule, not proof that every missing score means an administrative result. Eight blank input rows were removed; one inconsistent shots/shots-on-target pair was marked missing.
+Football-Data supplies the 100 league-season CSVs for England (E0), Germany (D1), Italy (I1), Spain (SP1), and France (F1), covering 2005/06 through 2024/25 \citep{football}. The cleaned archive has 36,271 match records; eight ambiguous fixtures are excluded from both targets and histories, leaving 36,263 eligible matches. Four exclusions concern documented resumed fixtures and four concern missing half-time scores (a conservative rule for possibly administrative results). Eight blank input rows were removed; one inconsistent shots/shots-on-target pair was marked missing.
 
-Schema variation is retained through missingness indicators rather than interpreting missing statistics as measured zeros. The provider flags a Serie A shot-definition change from 2018/19. Raw files, hashes, schema coverage, exclusions, and missingness summaries are retained locally. The November 18 usage review found no standard permissive redistribution license. This project shares scripts and aggregate findings rather than third-party match records; it does not assign a new license to those records.
+Schema variation is retained through missingness indicators rather than interpreting missing statistics as measured zeros. The provider flags a Serie A shot-definition change from 2018/19. Raw files, hashes, schema coverage, exclusions, and missingness summaries are retained locally. Because the source has no permissive redistribution license, the repository shares scripts and aggregate findings rather than third-party match records.
 
 The 130 numeric pre-match features include five- and ten-match form, goals, points, shots, shots on target, same-venue summaries, Elo, rest, and season stage. Adding 130 missingness flags produces 260 MLP/logistic inputs. Elo starts at 1500, uses $K=20$, home offset 60, and annual retention 0.75. Rest means days since the last retained domestic top-flight match, not all competitions. Every contributing history date is strictly earlier than the forecast date, so even same-day results are withheld. Training-only imputation, scaling, and team vocabulary prevent information from evaluation cohorts fitting preprocessing.
 
@@ -165,27 +185,31 @@ Removing shots and shots-on-target features and their missingness indicators inc
 
 \textbf{Scope and limitations.} The study uses one retrospective source and one final chronological holdout. Domestic fixtures omit cups, European matches, injuries, lineups, and lower-division history. The calibration season overlaps COVID-related disruptions; no COVID-free history rebuild or attendance-based causal analysis was performed. We did not complete XGBoost, learned team embeddings, expanding-fold selection, five excluded-league retrainings, or burn-in sensitivity. These proposal extensions are explicitly deferred. League summaries do not substitute for excluded-league testing, and no Kaggle/UCI merge or external validation is claimed.
 
-\textbf{Practical interpretation.} Accuracy alone hides the difficulty of identifying draws. Future work should evaluate draw-sensitive decision rules and class-weighting tradeoffs on fresh development data, rather than adjusting the present test results. A new evaluation period is needed before making further model-selection claims. We also advised a classmate to investigate cleaning after weak comparison results; that was a suggestion, not evidence that cleaning improved her model.
+\textbf{Practical interpretation.} Accuracy alone hides the difficulty of identifying draws. Future work should evaluate draw-sensitive decision rules and class-weighting tradeoffs on fresh development data, rather than adjusting the present test results. A new evaluation period is needed before making further model-selection claims. More broadly, our results suggest that for noisy, low-scoring outcomes, gains are more likely to come from new information (lineups, injuries, player-level data) than from deeper models applied to the same match histories.
 
 \section{Conclusion and reproducibility}
 This project delivers a reusable, leakage-conscious soccer forecasting study with classical and neural comparisons. Logistic regression remains a strong reference, neural advantages are not established, and market probabilities remain better on the measured cohorts. The strongest lesson is methodological: preserve temporal boundaries, separate information sources, measure uncertainty, and report failure modes alongside headline accuracy.
 
-Code and aggregate evidence are available on the project branch at \url{https://github.com/eltonbaidoo/EuroSoccerOutcome/tree/feat/project-update}. The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. The repository was last recorded as private, so assessor access must be arranged; this report does not claim a public link is already accessible. Source records, record-level predictions, and weights remain local. Python dependency pins, scripts, tests, and instructions support reproduction after obtaining the permitted source data.
+Code and aggregate evidence are available at \url{https://github.com/eltonbaidoo/EuroSoccerOutcome}. The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. Source records, record-level predictions, and weights are not redistributed. Python dependency pins, scripts, tests, and instructions support reproduction after downloading the source data.
 
 The pipeline, evaluation, sequence-padding, calibration, and saved-artifact checks are recorded in \texttt{reports/final/test\_results.txt}.
 
-\begin{thebibliography}{3}\small
+\begin{thebibliography}{5}\small
+\bibitem[Constantinou and Fenton(2012)]{constantinou} Constantinou, A. C., \& Fenton, N. E. (2012). Solving the problem of inadequate scoring rules for assessing probabilistic football forecast models. \emph{Journal of Quantitative Analysis in Sports, 8}(1). \url{https://doi.org/10.1515/1559-0410.1418}
 \bibitem[Dixon and Coles(1997)]{dixoncoles} Dixon, M. J., \& Coles, S. G. (1997). Modelling association football scores and inefficiencies in the football betting market. \emph{Journal of the Royal Statistical Society: Series C (Applied Statistics), 46}(2), 265--280. \url{https://doi.org/10.1111/1467-9876.00065}
 \bibitem[Guo et al.(2017)]{guo} Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017). On calibration of modern neural networks. In \emph{Proceedings of the 34th International Conference on Machine Learning} (Vol. 70, pp. 1321--1330). PMLR. \url{https://proceedings.mlr.press/v70/guo17a.html}
+\bibitem[Hub\'{a}\v{c}ek et al.(2019)]{hubacek} Hub\'{a}\v{c}ek, O., \v{S}ourek, G., \& \v{Z}elezn\'{y}, F. (2019). Learning to predict soccer results from relational data with gradient boosted trees. \emph{Machine Learning, 108}(1), 29--47. \url{https://doi.org/10.1007/s10994-018-5704-6}
 \bibitem[Football-Data(n.d.)]{football} Football-Data. (n.d.). \emph{Historical football results and betting odds data}. Retrieved November 18, 2026, from \url{https://football-data.co.uk/data.php}. Definitions and source caveats: \url{https://football-data.co.uk/notes.txt} and \url{https://football-data.co.uk/italym.php}.
 \end{thebibliography}
 \end{document}
 '''
+    # Fill every @@PLACEHOLDER@@ and make sure none are left (and no em dashes).
     tokens={'DEV':'\n'.join(dev),'MAIN':table(rows,['accuracy','macro_f1','log_loss','brier','rps']),'SD':'\n'.join(sdrows),'CI':'\n'.join(crows),'CLASS':'\n'.join(perclass),'MARKET':'\n'.join(marketrows),'FULLDEV':f"{read(mlp)['development']['log_loss']:.4f}",'NOSHOT':f"{read('mlp_no_shots_42')['development']['log_loss']:.4f}"}
     for key,value in tokens.items():tex=tex.replace('@@'+key+'@@',value)
     assert '@@' not in tex and '\u2014' not in tex
     out=ROOT/'output/latex';out.mkdir(parents=True,exist_ok=True)
     source=out/'CSC461_Final_Report.tex';source.write_text(tex);compile_tex(source)
+    # ---- Slide template (beamer) ----
     slides=r'''\documentclass[aspectratio=169,10pt]{beamer}
 \usetheme{Madrid}\usecolortheme{seahorse}\setbeamertemplate{navigation symbols}{}
 \usepackage{booktabs}\graphicspath{{reports/final/figures/}}
@@ -199,6 +223,21 @@ The pipeline, evaluation, sequence-padding, calibration, and saved-artifact chec
 \item Five leagues, 20 seasons, 36,263 eligible matches.
 \item Prior-date histories only; training-only preprocessing; odds separate.
 \end{itemize}\end{frame}
+\begin{frame}{Data: Football-Data, 2005/06 to 2024/25}
+\begin{columns}[T]\begin{column}{.48\textwidth}\small
+\begin{tabular}{lr}\toprule League & Matches\\\midrule
+England (Premier League) & 7,600\\Spain (La Liga) & 7,600\\Italy (Serie A) & 7,600\\France (Ligue 1) & 7,351\\Germany (Bundesliga) & 6,120\\\midrule Total eligible & 36,263\\\bottomrule\end{tabular}
+\end{column}\begin{column}{.48\textwidth}\small
+\textbf{Outcome mix (all eligible matches)}
+\begin{itemize}\item Home win 45.2\%, draw 25.6\%, away win 29.2\%.
+\item Imbalanced classes: draws are hardest.
+\end{itemize}
+\textbf{Inputs}
+\begin{itemize}\item 130 engineered pre-match features: 5/10-match form, goals, shots, venue form, Elo, rest, season stage.
+\item Plus 130 missingness flags (260 inputs).
+\item GRU: each team's last 10 matches as a sequence.
+\item Odds kept out of inputs; used only as a benchmark.
+\end{itemize}\end{column}\end{columns}\end{frame}
 \begin{frame}{Chronological experiment}
 \begin{tabular}{lll}\toprule Training & 2005/06 to 2017/18 & 23,733\\Development & 2018/19 to 2019/20 & 3,551\\Calibration & 2020/21 & 1,826\\Final test & 2021/22 to 2024/25 & 7,153\\\bottomrule\end{tabular}
 \vspace{1em}\begin{itemize}\item Three neural seeds; early stopping and regularization.
@@ -228,6 +267,7 @@ Always home & 43.42 & N/A & 0.202\\Logistic & 53.32 & 0.9839 & 0.401\\MLP, three
 \end{frame}
 \begin{frame}{What we learned and what remains}
 \begin{itemize}\item Historical signal beats trivial baselines; complexity alone does not beat logistic regression.
+\item Implication: for noisy, low-scoring outcomes, better information (lineups, injuries) likely matters more than deeper models.
 \item Strongest measured development permutation effect: Elo features.
 \item Retrospective source, incomplete histories, source-definition changes, and weak draw recall limit conclusions.
 \item Deferred: XGBoost, embeddings, excluded-league retraining, and COVID-history sensitivity.

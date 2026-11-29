@@ -1,17 +1,18 @@
 # Presentation guide and Q&A
 
-Elton Baidoo and Raymond Owusu-Ansah. Use the generated ten-slide PDF for a roughly 7-9 minute presentation, adjusting to the instructor's assigned duration. Decide speaking responsibilities yourselves; no individual contribution is inferred.
+Elton Baidoo and Raymond Owusu-Ansah. Use the generated eleven-slide PDF for a roughly 7-9 minute presentation, adjusting to the instructor's assigned duration. Decide speaking responsibilities yourselves; no individual contribution is inferred.
 
 1. Title, 15 seconds: introduce the question and both authors.
 2. Question, 45 seconds: three outcomes; historical inputs; odds are separate.
-3. Evaluation, 60 seconds: explain training, development, calibration and final test. Earlier test games may inform later histories; model parameters never update.
-4. Models, 60 seconds: MLP uses summaries; GRU reads ordered histories. Padding is not a played match.
-5. Overfitting, 60 seconds: point to validation flattening while training improves. This directly answers classroom feedback. Best checkpoints, dropout and weight decay reduce risk without guaranteeing generalization.
-6. Results, 75 seconds: logistic accuracy 53.32%, MLP mean 52.81%, GRU mean 52.94%. Small log-loss differences do not establish a neural advantage. Bookmaker probabilities perform better with a timing caveat.
-7. Draws, 45 seconds: among 1,815 test draws, logistic finds 15, seed-42 MLP finds none, and seed-42 GRU finds one. Argmax accuracy can hide class failures.
-8. Calibration, 45 seconds: temperatures use 2020/21 only. MLP mean test log loss improves, GRU mean slightly worsens. Calibration does not change predicted classes.
-9. Takeaways, 60 seconds: simpler models are competitive; Elo is useful in the tested development permutation analysis; explain incomplete proposal extensions without claiming them done.
-10. References and questions: cited methods support the context, not a same-dataset reproduction of their results.
+3. Data, 45 seconds: five leagues, 20 seasons, 36,263 matches. Outcome mix is 45% home, 26% draw, 29% away, so draws are the hardest class. 130 engineered features plus missingness flags; odds are only a benchmark.
+4. Evaluation, 60 seconds: explain training, development, calibration and final test. Earlier test games may inform later histories; model parameters never update.
+5. Models, 60 seconds: MLP uses summaries; GRU reads ordered histories. Padding is not a played match.
+6. Overfitting, 60 seconds: point to validation flattening while training improves. This directly answers classroom feedback. Best checkpoints, dropout and weight decay reduce risk without guaranteeing generalization.
+7. Results, 75 seconds: logistic accuracy 53.32%, MLP mean 52.81%, GRU mean 52.94%. Small log-loss differences do not establish a neural advantage. Bookmaker probabilities perform better with a timing caveat.
+8. Draws, 45 seconds: among 1,815 test draws, logistic finds 15, seed-42 MLP finds none, and seed-42 GRU finds one. Argmax accuracy can hide class failures.
+9. Calibration, 45 seconds: temperatures use 2020/21 only. MLP mean test log loss improves, GRU mean slightly worsens. Calibration does not change predicted classes.
+10. Takeaways, 60 seconds: simpler models are competitive; the implication is that better information (lineups, injuries) likely matters more than deeper models; Elo is useful in the tested development permutation analysis; explain incomplete proposal extensions without claiming them done.
+11. References and questions: cited methods support the context, not a same-dataset reproduction of their results.
 
 ## Likely questions
 

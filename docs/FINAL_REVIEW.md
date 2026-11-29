@@ -1,6 +1,6 @@
 # Final evidence and writing review
 
-November 29, 2026. Completed artifacts: eight-page paper, ten-slide presentation and editable LaTeX, with both authors and no em dashes. The scientific scope is a completed core study, not completion of every original extension.
+November 29, 2026. Completed artifacts: nine-page paper, eleven-slide presentation and editable LaTeX, with both authors and no em dashes. The scientific scope is a completed core study, not completion of every original extension.
 
 ## Outline and paragraph roles
 
