@@ -2,6 +2,10 @@
 
 Prepared November 29, 2026 for Elton Baidoo and Raymond Owusu-Ansah. This is the current execution plan; it supersedes the expired dates in the November 18 progress update. It does not claim the experiments below have been completed. The template's final-report deadline is November 29; remaining work must be described honestly if it cannot be finished before submission.
 
+## Execution outcome, November 29
+
+The core MLP/GRU study, calibration, frozen final evaluation, figures, final paper, presentation and reproducibility instructions are completed. All 27 local tests pass. See `STATUS.md` and `FINAL_REVIEW.md` for actual results and deferred extensions. The ordered plan below is retained as the pre-execution scope, not current outstanding work. Repository privacy is retained at the user's explicit request; submission and assessor access remain user actions.
+
 ## Starting point
 
 Data preparation is complete: 100 league-season files, 36,263 eligible matches, prior-date features, training-only preprocessing, sequences and separate odds. Fixed logistic regression reaches 52.58% development accuracy versus 44.44% always-home accuracy, but identifies only 8/892 draws. Saved evidence is under `reports/baselines/`. The recorded 19-test pass is from November 18. PyTorch, XGBoost and matplotlib are not installed in the repository environment; cached input arrays and odds are available.

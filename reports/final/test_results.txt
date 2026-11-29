@@ -9,6 +9,10 @@ test_eval_mode_disables_dropout (test_final_experiment.FinalExperimentTests.test
 test_padding_has_no_effect_and_empty_history_is_zero (test_final_experiment.FinalExperimentTests.test_padding_has_no_effect_and_empty_history_is_zero) ... ok
 test_paired_bootstrap_identical_predictions_is_zero (test_final_experiment.FinalExperimentTests.test_paired_bootstrap_identical_predictions_is_zero) ... ok
 test_temperature_preserves_argmax_and_never_worsens_fit (test_final_experiment.FinalExperimentTests.test_temperature_preserves_argmax_and_never_worsens_fit) ... ok
+test_receipt_matches_frozen_selection (test_final_experiment.SavedStudyTests.test_receipt_matches_frozen_selection) ... ok
+test_restored_checkpoints_match_development_minimum (test_final_experiment.SavedStudyTests.test_restored_checkpoints_match_development_minimum) ... ok
+test_saved_test_metrics_match_independent_library (test_final_experiment.SavedStudyTests.test_saved_test_metrics_match_independent_library) ... ok
+test_temperature_does_not_change_test_labels (test_final_experiment.SavedStudyTests.test_temperature_does_not_change_test_labels) ... ok
 test_all_history_precedes_fixture_and_matches_source (test_pipeline.BuiltDataTests.test_all_history_precedes_fixture_and_matches_source) ... ok
 test_inputs_are_aligned_finite_and_odds_free (test_pipeline.BuiltDataTests.test_inputs_are_aligned_finite_and_odds_free) ... ok
 test_splits_are_strictly_chronological (test_pipeline.BuiltDataTests.test_splits_are_strictly_chronological) ... ok
@@ -23,6 +27,6 @@ test_rolling_values_and_rest (test_pipeline.TemporalTests.test_rolling_values_an
 test_same_day_result_excluded_even_if_same_team_appears_twice (test_pipeline.TemporalTests.test_same_day_result_excluded_even_if_same_team_appears_twice) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 1.096s
+Ran 27 tests in 1.177s
 
 OK
