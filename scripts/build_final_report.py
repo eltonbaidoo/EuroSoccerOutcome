@@ -40,7 +40,7 @@ def main():
     dev.append(f"GRU ordinary & {np.mean([r['development']['log_loss'] for r in runs]):.4f} & {np.mean([r['development']['classes']['D']['recall'] for r in runs])*100:.2f} "+r'\\')
     # Bootstrap intervals for neural minus logistic log loss.
     crows=[]
-    for name,label in [(mlp+'_cal','MLP calibrated'),('gru_42_cal','GRU calibrated')]:
+    for name,label in [(mlp,'MLP raw'),(mlp+'_cal','MLP calibrated'),('gru_42','GRU raw'),('gru_42_cal','GRU calibrated')]:
         v=ci[name+'_minus_logistic'];crows.append(f"{label} & {v['mean_difference']:.4f} & [{v['lower']:.4f}, {v['upper']:.4f}] "+r'\\')
     # Bookmaker comparison rows, each on its own complete-odds cohort.
     marketrows=[]
@@ -68,12 +68,12 @@ def main():
 \date{CSC 461 \quad November 29, 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We evaluate whether neural networks improve home-win, draw, and away-win forecasts using historical match information. A reproducible pipeline covers 36,263 eligible matches from five European leagues across 2005/06 to 2024/25. All feature histories precede the target match date, preprocessing is fitted on training data, and bookmaker odds remain outside primary model inputs. We compare logistic regression, an Elo-based classifier, a multilayer perceptron (MLP), and a gated recurrent unit (GRU) network. On 7,153 final-test matches, logistic regression achieves 53.32\% accuracy and 0.9839 log loss. Across three seeds, uncalibrated MLP and GRU log losses average 0.9857 and 0.9835, respectively. Representative paired uncertainty intervals include zero for neural-versus-logistic differences. Bookmaker probabilities outperform these historical-feature models on common cohorts. Draw recall remains poor, and temperature scaling provides mixed out-of-period benefits. The study supports modest predictive signal from match histories but does not establish a reliable neural advantage.
+We evaluate whether neural networks improve home-win, draw, and away-win forecasts using historical match information. A reproducible pipeline covers 36,263 eligible matches from five European leagues across 2005/06 to 2024/25. All feature histories precede the target match date, preprocessing is fitted on training data, and bookmaker odds remain outside primary model inputs. We compare logistic regression, an Elo-based classifier, a multilayer perceptron (MLP), and a gated recurrent unit (GRU) network. On 7,153 final-test matches, logistic regression achieves 53.32\% accuracy and 0.9839 log loss. Across three seeds, uncalibrated MLP and GRU log losses average 0.9857 and 0.9835, respectively. For the prespecified seed 42, paired 95\% intervals for each neural model's log-loss difference from logistic regression span zero, both before and after calibration. Bookmaker probabilities outperform these historical-feature models on common cohorts. Draw recall remains poor, and temperature scaling provides mixed out-of-period benefits. The study supports modest predictive signal from match histories but does not establish a reliable neural advantage.
 \end{abstract}
 \section{Motivation and research questions}
-Soccer forecasting is a challenging multiclass probability-estimation task because match outcomes combine team strength, recent performance, home advantage, and substantial uncertainty. Low scoring makes single results noisy: even strong teams frequently draw or lose. Well-calibrated outcome probabilities are used by analysts, clubs, broadcasters, and betting markets, and they provide a demanding test of temporal machine-learning evaluation, where careless splits easily leak future information. The scientific value here is evaluating whether added model complexity helps under an explicit pre-kickoff information constraint, or whether a simpler model remains competitive.
+Soccer forecasting is a challenging multiclass probability-estimation task because match outcomes combine team strength, recent performance, home advantage, and substantial uncertainty. Low scoring makes single results noisy: even strong teams frequently draw or lose. A forecast can correctly favor the home team yet consistently underestimate the chance of a draw. Evaluating all three probabilities on later seasons lets us test whether a model captures that uncertainty as team strengths change. The scientific value here is evaluating whether added model complexity helps under an explicit pre-kickoff information constraint, or whether a simpler model remains competitive.
 
-The inputs are historical team summaries or sequences available before the target date; the output is a probability vector $(p_H,p_D,p_A)$ for home win, draw, and away win. We ask: (1) do neural networks improve on simple historical baselines; (2) does a ten-match sequence representation improve on aggregate form; and (3) how do these forecasts compare with separately evaluated bookmaker probabilities? We evaluate forecasting quality rather than trading profitability and make no betting recommendation.
+The inputs are historical team summaries or sequences available before the target date; the output is a probability vector $(p_H,p_D,p_A)$ for home win, draw, and away win. We ask: (1) do neural networks improve on simple historical baselines; (2) how does a GRU using ten-match histories compare with an MLP using aggregate form; and (3) how do these forecasts compare with separately evaluated bookmaker probabilities? We evaluate forecasting quality rather than trading profitability and make no betting recommendation.
 
 \section{Introduction and related work}
 \citet{dixoncoles} developed a Poisson-regression approach to association-football scores. This motivates comparing structured statistical models with flexible neural models. We cite that work as context, not as a reproduced numerical benchmark: its dataset, task formulation, and evaluation differ from ours. Our direct comparisons rerun logistic regression, a learned Elo mapping, and simple class-frequency baselines on the same chronological cohorts.
@@ -112,7 +112,7 @@ The evaluation is rolling one-match-ahead: previously observed test-period resul
 
 \textbf{Selection and calibration.} Seeds 42, 123, and 2026 are used for each primary neural configuration. We select the MLP loss variant by mean development log loss, then freeze model hashes and the evaluation protocol before final scoring. Seed 42 is the predeclared representative for figures and paired comparisons, not a test-selected winner. Each selected neural run receives a positive scalar temperature fitted only on 2020/21, bounded between $e^{-3}$ and $e^3$, with identity fallback if optimization fails or does not improve calibration loss. Both raw and calibrated test results are reported.
 
-\textbf{Metrics and uncertainty.} Primary selection uses natural-log multiclass log loss. We also report accuracy, macro F1, per-class recall, one-vs-rest AUROC, multiclass Brier score (sum over three classes), and RPS (mean over the two cumulative errors in H/D/A order). Hard always-home forecasts have no assigned probability scores. Paired log-loss differences use 1,000 fixed-seed bootstrap resamples of complete match-date blocks. These intervals reflect sampling variation conditional on the fitted models; they do not eliminate dependence across dates or capture all model-selection uncertainty.
+\textbf{Metrics and uncertainty.} Primary selection uses natural-log multiclass log loss. We also report accuracy, macro F1, per-class recall, one-vs-rest AUROC, multiclass Brier score (sum over three classes), and RPS (the mean squared error between cumulative predicted and observed probabilities at the home-win and home-win-or-draw cutoffs). Hard always-home forecasts have no assigned probability scores. Paired log-loss differences use 1,000 fixed-seed bootstrap resamples of complete match-date blocks. These intervals reflect sampling variation conditional on the fitted models; they do not eliminate dependence across dates or capture all model-selection uncertainty.
 
 \section{Results}
 \subsection{Development decisions}
@@ -136,16 +136,16 @@ Model & Accuracy (\%) & Macro F1 & Log loss & Brier & RPS\\\midrule
 Logistic regression improves accuracy by 9.90 percentage points over always-home prediction. Its test log loss is competitive with both neural families. The uncalibrated GRU has a slightly lower mean log loss than logistic regression, while the MLP has a higher mean loss. These small differences do not support a broad claim that neural forecasting is superior.
 
 \begin{table}[H]\centering\small
-\caption{Seed variation: mean $\pm$ sample standard deviation over three runs. This dispersion is not a confidence interval.}
+\caption{Seed variation: mean $\pm$ sample standard deviation over three runs. This dispersion measures variation across training runs.}\label{tab:seeds}
 \begin{tabular}{lrr}\toprule Model & Log loss & Accuracy (\%)\\\midrule
 @@SD@@
 \bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\small
-\caption{Representative seed-42 calibrated neural loss minus logistic loss. Positive differences favor logistic regression; 95\% date-block intervals use 737 test dates.}
+\caption{Seed-42 neural log loss minus logistic log loss, before and after calibration. Positive differences favor logistic regression. The paired 95\% bootstrap intervals resample 737 test dates.}
 \begin{tabular}{lrr}\toprule Model & Difference & Interval\\\midrule
 @@CI@@
 \bottomrule\end{tabular}\end{table}
-Both intervals include zero. This is insufficient evidence for a clear difference under this uncertainty procedure, not proof of equivalence. The sequence representation is competitive with the MLP, but we did not isolate every architectural difference or establish superiority across independent datasets.
+All four intervals include zero. They describe uncertainty across match dates for the seed-42 fits. Table~\ref{tab:seeds} separately shows how the scores vary across training seeds. The GRU had lower mean raw log loss than the MLP (0.9835 versus 0.9857). Because the models also differ in architecture and input features, this comparison cannot isolate the contribution of match order.
 
 \subsection{Draw prediction and calibration}
 \begin{table}[H]\centering\small
@@ -179,7 +179,7 @@ Removing shots and shots-on-target features and their missingness indicators inc
 \caption{Grouped permutation importance on development data for the ordinary seed-42 MLP, with three shuffles and standard-deviation bars. Elo has the largest measured loss increase. Correlated features and unrealistic permuted combinations limit causal interpretation.}\end{figure}
 
 \section{Discussion and limitations}
-\textbf{Answer to the main question.} Historical performance supplies useful signal beyond always-home and class-frequency baselines, but model complexity does not reliably improve on logistic regression here. The GRU's small average loss advantage is accompanied by overlapping uncertainty and weak draw classification. A negative or mixed neural result is a substantive answer to the research question, not a reason to tune on the final test.
+\textbf{Answer to the main question.} Historical performance supplies useful signal beyond always-home and class-frequency baselines, but model complexity does not reliably improve on logistic regression here. Draws show what the overall accuracy conceals. Of 1,815 draws in the final test, logistic regression correctly classified 15. The seed-42 MLP classified zero correctly and the seed-42 GRU classified one correctly. A model can assign probability to a draw even when it ranks a home or away win higher.
 
 \textbf{Overfitting response.} Classmates asked how a large dataset would protect against overfitting. It does not: repeated teams and shifting seasons reduce the independence and stability of examples. We addressed this with chronological development data, dropout, weight decay, early stopping, three seeds, and a separate calibration period. Learning curves show training loss continuing to fall after validation improvements flatten. Passing leakage checks and a small train-validation gap do not prove universal generalization.
 

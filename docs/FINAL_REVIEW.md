@@ -40,3 +40,13 @@ November 29, 2026. Completed artifacts: nine-page paper, eleven-slide presentati
 - Repository remains private at the user's explicit request. Assessor access and course submission are still user actions.
 
 Rubric-fixes integrated November 29: final report rebuilt to nine pages and presentation to eleven slides. Added references checked; slide eligible league counts corrected to E0 7,600, SP1 7,600, I1 7,594, F1 7,350 and D1 6,119. New-information benefits are framed as an untested hypothesis. Training and plotting behavior is unchanged (AST comparison excluding docstrings). Repository remains private by explicit user instruction; assessor access and Dec 1/Dec 8 attendance remain student responsibilities.
+
+## Submission review of the revised paper
+
+1. **Contribution.** The research question now identifies the two fitted models and their inputs. Isolating the effect of match order would require a controlled ablation.
+2. **Clarity.** The motivation explains why all three probabilities matter. The metric definition specifies the squared cumulative errors used for RPS.
+3. **Experimental strength.** Table 5 now covers both raw and temperature-scaled seed-42 comparisons from `paired_intervals.json`. All four intervals span zero. Table 4 reports the separate variation across three training seeds.
+4. **Evaluation completeness.** The discussion reports the number of correctly identified draws among 1,815. The true-draw row of each saved confusion matrix gives 15 for logistic regression, zero for the representative MLP, and one for the representative GRU.
+5. **Method and scope.** Each claim concerns the fixed chronological test cohort. Per-date bootstrap uncertainty is conditional on the chosen fits. The manuscript uses previously saved results throughout.
+
+The rebuilt nine-page report was checked for page layout, author names, and resolved table references.
