@@ -28,4 +28,4 @@ Giving feedback also reminded us that data cleaning is a hypothesis about how to
 
 The supplied progress-update template explicitly requires a reflection after the presentation, worth five points. It asks for feedback received, changes in response, and feedback given to others. This file covers those three items using the classroom experience reported by the authors.
 
-The supplied final-report/presentation rubric does not list a separate feedback section for the final report. It separately assesses discussion, presentation Q&A and attendance at others' presentations on December 1 and December 8. This reflection does not claim that those attendance requirements have been completed. Any additional instructor instructions may specify where this file should be submitted.
+The Gradescope assignment titled Final Project Final Write-Up explicitly assigns five points each to Overlap Statement and Reflection. Both sections are included on the final page of the report. Both authors confirmed that this project has no thesis or other-course overlap. Attendance at others' presentations on December 1 and December 8 is a separate requirement.

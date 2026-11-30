@@ -201,6 +201,24 @@ The pipeline, evaluation, sequence-padding, calibration, and saved-artifact chec
 \bibitem[Hub\'{a}\v{c}ek et al.(2019)]{hubacek} Hub\'{a}\v{c}ek, O., \v{S}ourek, G., \& \v{Z}elezn\'{y}, F. (2019). Learning to predict soccer results from relational data with gradient boosted trees. \emph{Machine Learning, 108}(1), 29--47. \url{https://doi.org/10.1007/s10994-018-5704-6}
 \bibitem[Football-Data(n.d.)]{football} Football-Data. (n.d.). \emph{Historical football results and betting odds data}. Retrieved November 18, 2026, from \url{https://football-data.co.uk/data.php}. Definitions and source caveats: \url{https://football-data.co.uk/notes.txt} and \url{https://football-data.co.uk/italym.php}.
 \end{thebibliography}
+\clearpage
+\section{Overlap statement}
+This project was completed jointly by Elton Baidoo and Raymond Owusu-Ansah for CSC 461. It is not part of either author's thesis research and does not overlap with a project submitted for another course by either author.
+
+\section{Reflection}
+\subsection*{Feedback received}
+During our small-group progress discussion, classmates asked how we would detect and handle overfitting given the large Football-Data dataset. This question prompted us to examine whether our evaluation could distinguish fitting historical matches from generalizing to later seasons. Repeated teams and changing playing conditions mean that a large match count alone does not guarantee generalization.
+
+\subsection*{How we responded}
+We used chronological training, development, calibration, and test periods, with features built from strictly earlier match dates and preprocessing fitted on training data. Our neural experiments used dropout, weight decay, and early stopping on development log loss. We restored the best checkpoints and compared three random seeds. The learning curves showed training loss continuing to decrease after development performance stopped improving, reinforcing the need for early stopping.
+
+We froze model choices before evaluating the final test and reported uncertainty alongside overall and class-wise metrics. Logistic regression achieved 53.32\% test accuracy, compared with three-seed means of 52.81\% for the MLP and 52.94\% for the GRU. These results did not establish a clear neural advantage. Weak draw recall also showed why overall accuracy was insufficient to judge prediction quality.
+
+\subsection*{Feedback we gave}
+We advised a classmate to review and clean her dataset after she presented weak model-comparison results. We suggested investigating data quality before drawing conclusions about the models. We did not observe a follow-up evaluation, so we cannot claim that further cleaning improved her results. Any changes would need to be compared with her original evaluation using a consistent procedure.
+
+\subsection*{What we learned}
+The discussion reinforced the need to separate dataset size from evidence of generalization. We learned to inspect training and validation behavior, preserve temporal boundaries, and report class-specific failures. Giving feedback also reminded us that both data-cleaning decisions and model changes need measured comparisons. A simpler model remaining competitive is a meaningful finding when the evaluation is fair and the limitations are explicit.
 \end{document}
 '''
     # Fill every @@PLACEHOLDER@@ and make sure none are left (and no em dashes).
