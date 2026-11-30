@@ -1,0 +1,32 @@
+test_calibration_and_test_excluded (test_evaluation.EvaluationTests.test_calibration_and_test_excluded) ... ok
+test_invalid_probability_inputs_fail (test_evaluation.EvaluationTests.test_invalid_probability_inputs_fail) ... ok
+test_matches_independent_sklearn_metrics (test_evaluation.EvaluationTests.test_matches_independent_sklearn_metrics) ... ok
+test_perfect_predictions (test_evaluation.EvaluationTests.test_perfect_predictions) ... ok
+test_prior_uses_only_supplied_training_counts (test_evaluation.EvaluationTests.test_prior_uses_only_supplied_training_counts) ... ok
+test_rps_distinguishes_adjacent_and_opposite_errors (test_evaluation.EvaluationTests.test_rps_distinguishes_adjacent_and_opposite_errors) ... ok
+test_uniform_hand_calculation (test_evaluation.EvaluationTests.test_uniform_hand_calculation) ... ok
+test_eval_mode_disables_dropout (test_final_experiment.FinalExperimentTests.test_eval_mode_disables_dropout) ... ok
+test_padding_has_no_effect_and_empty_history_is_zero (test_final_experiment.FinalExperimentTests.test_padding_has_no_effect_and_empty_history_is_zero) ... ok
+test_paired_bootstrap_identical_predictions_is_zero (test_final_experiment.FinalExperimentTests.test_paired_bootstrap_identical_predictions_is_zero) ... ok
+test_temperature_preserves_argmax_and_never_worsens_fit (test_final_experiment.FinalExperimentTests.test_temperature_preserves_argmax_and_never_worsens_fit) ... ok
+test_receipt_matches_frozen_selection (test_final_experiment.SavedStudyTests.test_receipt_matches_frozen_selection) ... ok
+test_restored_checkpoints_match_development_minimum (test_final_experiment.SavedStudyTests.test_restored_checkpoints_match_development_minimum) ... ok
+test_saved_test_metrics_match_independent_library (test_final_experiment.SavedStudyTests.test_saved_test_metrics_match_independent_library) ... ok
+test_temperature_does_not_change_test_labels (test_final_experiment.SavedStudyTests.test_temperature_does_not_change_test_labels) ... ok
+test_all_history_precedes_fixture_and_matches_source (test_pipeline.BuiltDataTests.test_all_history_precedes_fixture_and_matches_source) ... ok
+test_inputs_are_aligned_finite_and_odds_free (test_pipeline.BuiltDataTests.test_inputs_are_aligned_finite_and_odds_free) ... ok
+test_splits_are_strictly_chronological (test_pipeline.BuiltDataTests.test_splits_are_strictly_chronological) ... ok
+test_train_only_team_vocabulary_and_scaler (test_pipeline.BuiltDataTests.test_train_only_team_vocabulary_and_scaler) ... ok
+test_append_future_match_does_not_change_past (test_pipeline.TemporalTests.test_append_future_match_does_not_change_past) ... ok
+test_current_and_future_results_cannot_change_earlier_features (test_pipeline.TemporalTests.test_current_and_future_results_cannot_change_earlier_features) ... ok
+test_input_row_order_does_not_matter (test_pipeline.TemporalTests.test_input_row_order_does_not_matter) ... ok
+test_odds_cannot_affect_features_or_sequences (test_pipeline.TemporalTests.test_odds_cannot_affect_features_or_sequences) ... ok
+test_odds_invalid_prices_missing_and_probabilities_normalized (test_pipeline.TemporalTests.test_odds_invalid_prices_missing_and_probabilities_normalized) ... ok
+test_preprocessing_ignores_validation_and_test (test_pipeline.TemporalTests.test_preprocessing_ignores_validation_and_test) ... ok
+test_rolling_values_and_rest (test_pipeline.TemporalTests.test_rolling_values_and_rest) ... ok
+test_same_day_result_excluded_even_if_same_team_appears_twice (test_pipeline.TemporalTests.test_same_day_result_excluded_even_if_same_team_appears_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.177s
+
+OK

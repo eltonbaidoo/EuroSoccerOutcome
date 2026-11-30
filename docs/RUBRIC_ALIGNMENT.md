@@ -2,7 +2,13 @@
 
 Source: user-supplied `projectRubricdocx.pdf`, titled “Rubric for Final Project Presentation and Report - CSC/DSP 461 - Fall 2026,” reviewed November 18, 2026. The source PDF remains local and is not published here. This checklist summarizes assessment criteria; it does not authorize submission, change authorship or establish work as completed.
 
-## Grading and current evidence
+## November 29 final evidence
+
+The core experimental study and final paper are now complete. `reports/final/` contains baseline and three-seed neural comparisons, probability metrics, calibration, common-odds results, uncertainty and figures. `scripts/build_final_report.py` builds the nine-page final paper and eleven-slide presentation. All 27 local tests passed. See `docs/FINAL_REVIEW.md` for claim-evidence checks and explicit deferred experiments. The two-page progress update was prepared earlier; its submission is unverified.
+
+The user chose to keep GitHub private, so code-access compliance remains unresolved until the assessor can access it or the instructor accepts that arrangement. Submission, Q&A delivery and attendance are not completed by generating files.
+
+## Original November 18 grading checklist (historical)
 
 | Component | Points | What the rubric asks for | Current evidence / remaining work |
 |---|---:|---|---|

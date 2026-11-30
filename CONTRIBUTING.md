@@ -1,6 +1,6 @@
 # Working together
 
-This repository is the shared source of truth for the project. Start with `docs/STATUS.md`, then select one concrete item from `docs/PROJECT_PLAN.md`. The next implementation milestone is M1: metrics and baselines. Research decisions should be discussed with Elton before expanding the scope.
+This repository is the shared source of truth for the project. Start with `docs/STATUS.md`, then select one concrete item from `docs/PROJECT_PLAN.md`. The core final study is complete; inspect `docs/STATUS.md` before choosing further work. Do not tune new models on the published final-test outcomes. Research decisions should be discussed with Elton before expanding the scope.
 
 ## Small, reviewable changes
 
