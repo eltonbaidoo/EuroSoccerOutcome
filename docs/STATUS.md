@@ -28,3 +28,5 @@ Raw records, record-level predictions, odds and weights remain local. The audit 
 ## Future work rules
 
 Do not tune on the final-test outcomes now reported. New model selection needs a fresh evaluation period. For fixed-protocol reproduction use `docs/FINAL_RUN.md`; automatic overwrite guards protect completed runs. No new downloads or broad sweeps are needed to view or rebuild the completed paper.
+
+Rubric-fixes integrated November 29: final report rebuilt to nine pages and presentation to eleven slides. Added references checked; slide eligible league counts corrected to E0 7,600, SP1 7,600, I1 7,594, F1 7,350 and D1 6,119. New-information benefits are framed as an untested hypothesis. Training and plotting behavior is unchanged (AST comparison excluding docstrings). Repository remains private by explicit user instruction; assessor access and Dec 1/Dec 8 attendance remain student responsibilities.

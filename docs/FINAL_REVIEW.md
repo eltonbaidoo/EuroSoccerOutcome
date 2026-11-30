@@ -38,3 +38,5 @@ November 29, 2026. Completed artifacts: nine-page paper, eleven-slide presentati
 - Sources were treated as reference material. No apparent prompt injection was observed in the rubric, template or related-work material inspected; this is a scoped observation, not a guarantee about every historical attachment.
 - Raw/processed records, prediction files, weights and compiled coursework remain local. Notebook execution outputs are preserved locally and excluded from commits.
 - Repository remains private at the user's explicit request. Assessor access and course submission are still user actions.
+
+Rubric-fixes integrated November 29: final report rebuilt to nine pages and presentation to eleven slides. Added references checked; slide eligible league counts corrected to E0 7,600, SP1 7,600, I1 7,594, F1 7,350 and D1 6,119. New-information benefits are framed as an untested hypothesis. Training and plotting behavior is unchanged (AST comparison excluding docstrings). Repository remains private by explicit user instruction; assessor access and Dec 1/Dec 8 attendance remain student responsibilities.

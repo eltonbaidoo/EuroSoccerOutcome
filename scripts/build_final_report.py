@@ -85,7 +85,7 @@ Machine-learning approaches have since been compared directly on shared data. \c
 \section{Data and leakage controls}
 Football-Data supplies the 100 league-season CSVs for England (E0), Germany (D1), Italy (I1), Spain (SP1), and France (F1), covering 2005/06 through 2024/25 \citep{football}. The cleaned archive has 36,271 match records; eight ambiguous fixtures are excluded from both targets and histories, leaving 36,263 eligible matches. Four exclusions concern documented resumed fixtures and four concern missing half-time scores (a conservative rule for possibly administrative results). Eight blank input rows were removed; one inconsistent shots/shots-on-target pair was marked missing.
 
-Schema variation is retained through missingness indicators rather than interpreting missing statistics as measured zeros. The provider flags a Serie A shot-definition change from 2018/19. Raw files, hashes, schema coverage, exclusions, and missingness summaries are retained locally. Because the source has no permissive redistribution license, the repository shares scripts and aggregate findings rather than third-party match records.
+Schema variation is retained through missingness indicators rather than interpreting missing statistics as measured zeros. The provider flags a Serie A shot-definition change from 2018/19. Raw files, hashes, schema coverage, exclusions, and missingness summaries are retained locally. Because the source review did not establish a permissive redistribution license, the repository shares scripts and aggregate findings rather than third-party match records.
 
 The 130 numeric pre-match features include five- and ten-match form, goals, points, shots, shots on target, same-venue summaries, Elo, rest, and season stage. Adding 130 missingness flags produces 260 MLP/logistic inputs. Elo starts at 1500, uses $K=20$, home offset 60, and annual retention 0.75. Rest means days since the last retained domestic top-flight match, not all competitions. Every contributing history date is strictly earlier than the forecast date, so even same-day results are withheld. Training-only imputation, scaling, and team vocabulary prevent information from evaluation cohorts fitting preprocessing.
 
@@ -185,12 +185,12 @@ Removing shots and shots-on-target features and their missingness indicators inc
 
 \textbf{Scope and limitations.} The study uses one retrospective source and one final chronological holdout. Domestic fixtures omit cups, European matches, injuries, lineups, and lower-division history. The calibration season overlaps COVID-related disruptions; no COVID-free history rebuild or attendance-based causal analysis was performed. We did not complete XGBoost, learned team embeddings, expanding-fold selection, five excluded-league retrainings, or burn-in sensitivity. These proposal extensions are explicitly deferred. League summaries do not substitute for excluded-league testing, and no Kaggle/UCI merge or external validation is claimed.
 
-\textbf{Practical interpretation.} Accuracy alone hides the difficulty of identifying draws. Future work should evaluate draw-sensitive decision rules and class-weighting tradeoffs on fresh development data, rather than adjusting the present test results. A new evaluation period is needed before making further model-selection claims. More broadly, our results suggest that for noisy, low-scoring outcomes, gains are more likely to come from new information (lineups, injuries, player-level data) than from deeper models applied to the same match histories.
+\textbf{Practical interpretation.} Accuracy alone hides the difficulty of identifying draws. Future work should evaluate draw-sensitive decision rules and class-weighting tradeoffs on fresh development data, rather than adjusting the present test results. A new evaluation period is needed before making further model-selection claims. A useful future hypothesis is that new information such as lineups, injuries, or player-level data could improve forecasts. This study did not test those inputs or compare their value with deeper architectures.
 
 \section{Conclusion and reproducibility}
 This project delivers a reusable, leakage-conscious soccer forecasting study with classical and neural comparisons. Logistic regression remains a strong reference, neural advantages are not established, and market probabilities remain better on the measured cohorts. The strongest lesson is methodological: preserve temporal boundaries, separate information sources, measure uncertainty, and report failure modes alongside headline accuracy.
 
-Code and aggregate evidence are available at \url{https://github.com/eltonbaidoo/EuroSoccerOutcome}. The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. Source records, record-level predictions, and weights are not redistributed. Python dependency pins, scripts, tests, and instructions support reproduction after downloading the source data.
+Code and aggregate evidence are available at \href{https://github.com/eltonbaidoo/EuroSoccerOutcome/tree/feat/project-update}{EuroSoccerOutcome on GitHub (project branch)}. The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. Source records, record-level predictions, and weights are not redistributed. Python dependency pins, scripts, tests, and instructions support reproduction after downloading the source data.
 
 The pipeline, evaluation, sequence-padding, calibration, and saved-artifact checks are recorded in \texttt{reports/final/test\_results.txt}.
 
@@ -226,7 +226,7 @@ The pipeline, evaluation, sequence-padding, calibration, and saved-artifact chec
 \begin{frame}{Data: Football-Data, 2005/06 to 2024/25}
 \begin{columns}[T]\begin{column}{.48\textwidth}\small
 \begin{tabular}{lr}\toprule League & Matches\\\midrule
-England (Premier League) & 7,600\\Spain (La Liga) & 7,600\\Italy (Serie A) & 7,600\\France (Ligue 1) & 7,351\\Germany (Bundesliga) & 6,120\\\midrule Total eligible & 36,263\\\bottomrule\end{tabular}
+England (Premier League) & 7,600\\Spain (La Liga) & 7,600\\Italy (Serie A) & 7,594\\France (Ligue 1) & 7,350\\Germany (Bundesliga) & 6,119\\\midrule Total eligible & 36,263\\\bottomrule\end{tabular}
 \end{column}\begin{column}{.48\textwidth}\small
 \textbf{Outcome mix (all eligible matches)}
 \begin{itemize}\item Home win 45.2\%, draw 25.6\%, away win 29.2\%.
@@ -267,7 +267,7 @@ Always home & 43.42 & N/A & 0.202\\Logistic & 53.32 & 0.9839 & 0.401\\MLP, three
 \end{frame}
 \begin{frame}{What we learned and what remains}
 \begin{itemize}\item Historical signal beats trivial baselines; complexity alone does not beat logistic regression.
-\item Implication: for noisy, low-scoring outcomes, better information (lineups, injuries) likely matters more than deeper models.
+\item Future hypothesis: evaluate new information (lineups, injuries); its benefit was not tested here.
 \item Strongest measured development permutation effect: Elo features.
 \item Retrospective source, incomplete histories, source-definition changes, and weak draw recall limit conclusions.
 \item Deferred: XGBoost, embeddings, excluded-league retraining, and COVID-history sensitivity.
