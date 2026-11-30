@@ -50,3 +50,29 @@ Rubric-fixes integrated November 29: final report rebuilt to nine pages and pres
 5. **Method and scope.** Each claim concerns the fixed chronological test cohort. Per-date bootstrap uncertainty is conditional on the chosen fits. The manuscript uses previously saved results throughout.
 
 The rebuilt nine-page report was checked for page layout, author names, and resolved table references.
+
+## Full prose rewrite, November 30
+
+The final report was rewritten for readers learning the project from the beginning. The original submission date remains on the title page. Required headings, tables, figures, references, author names, the confirmed overlap statement and the reflection are retained.
+
+### Outline and paragraph roles
+
+- Motivation introduces the practical uncertainty, defines the three outcomes, then states the research questions.
+- Related work explains the statistical, machine-learning and calibration context.
+- Data description explains coverage, cleaning, features and the purpose of the four time partitions.
+- Methods motivates each baseline and neural representation, then defines selection, calibration, metrics and uncertainty.
+- Experiments presents development decisions, final comparisons, draw failures, calibration, market comparisons and the ablation.
+- Discussion and conclusion answer the research questions and identify limitations and next research questions.
+- Overlap and reflection document the authors' confirmed course scope and reported classroom experience.
+
+### Evidence and five-part self-review
+
+- Contribution is a measured comparison of model families. The prose makes no new superiority claim.
+- Clarity is improved through definitions of probability forecasts, recall, macro F1, calibration and bootstrap resampling. Paragraphs introduce a topic and then explain its role or evidence.
+- Experimental strength is represented by the saved three-seed summaries and paired intervals. All headline values were checked against the existing evidence, and computed table generation is retained.
+- Evaluation completeness includes the preserved probability, classification, market and per-season/league outputs. Deferred experiments remain explicit.
+- Method soundness is explained through earlier-date histories, training-only preprocessing, development selection and calibration. Model comparisons acknowledge architecture and input differences.
+
+Claims about accuracy and log loss are supported by `final_metrics.json` and `seed_summary.json`. Claims about uncertainty are supported by `paired_intervals.json`. Draw-count claims are supported by the saved confusion matrices. Classroom and overlap statements are supported by the authors' conversation statements.
+
+The PDF compiled to ten pages without overfull boxes or unresolved references. All ten pages were rendered and inspected. Text extraction confirmed both authors, required sections and no em dashes. The updated page mapping is motivation/target 1, dataset 2, inputs 2-3, methods 3-4, metrics/results 3-8, overlap/reflection 10.
