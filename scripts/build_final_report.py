@@ -82,7 +82,7 @@ Machine-learning approaches have since been compared directly on shared data. \c
 
 \citet{guo} study confidence calibration and show that scalar temperature scaling can improve neural probability estimates. We apply that technique using a reserved calibration season. Their evidence concerns other prediction settings, so improvement on soccer data is an empirical question, not an assumption.
 
-\section{Data and leakage controls}
+\section{Data description}
 Football-Data supplies the 100 league-season CSVs for England (E0), Germany (D1), Italy (I1), Spain (SP1), and France (F1), covering 2005/06 through 2024/25 \citep{football}. The cleaned archive has 36,271 match records; eight ambiguous fixtures are excluded from both targets and histories, leaving 36,263 eligible matches. Four exclusions concern documented resumed fixtures and four concern missing half-time scores (a conservative rule for possibly administrative results). Eight blank input rows were removed; one inconsistent shots/shots-on-target pair was marked missing.
 
 Schema variation is retained through missingness indicators rather than interpreting missing statistics as measured zeros. The provider flags a Serie A shot-definition change from 2018/19. Raw files, hashes, schema coverage, exclusions, and missingness summaries are retained locally. Because the source review did not establish a permissive redistribution license, the repository shares scripts and aggregate findings rather than third-party match records.
@@ -100,7 +100,7 @@ Final test & 2021/22 to 2024/25 & 7,153 & Frozen final comparison\\\bottomrule
 \end{tabular}\end{table}
 The evaluation is rolling one-match-ahead: previously observed test-period results may contribute to a later match's features, but trained model parameters remain fixed. It is not a forecast of all four test seasons made at their start. Retrospective CSV corrections and an incomplete historical suspension audit limit claims about the original availability time of every statistic.
 
-\section{Models and experimental protocol}
+\section{Methods}
 \textbf{Baselines.} Always-home prediction supplies a hard-label accuracy reference. An add-one-smoothed training class prior supplies meaningful probability scores. Logistic regression uses all 260 inputs with L2 regularization, $C=1$, L-BFGS, tolerance $10^{-4}$, and a 2,000-iteration cap. The Elo classifier uses the same logistic mapping on standardized home Elo, away Elo, and their difference. Neither baseline is tuned on the test set.
 
 \textbf{MLP.} The network has hidden widths 128 and 64, ReLU activations, dropout 0.2, and three output logits. We compare ordinary cross-entropy with inverse-training-class-frequency-weighted cross-entropy. Both use Adam with learning rate 0.001, weight decay $10^{-4}$, batch size 256, at most 100 epochs, and patience 10 based on unweighted development log loss. The best checkpoint is restored. Batch normalization and team embeddings are not used in this implementation.
@@ -114,7 +114,7 @@ The evaluation is rolling one-match-ahead: previously observed test-period resul
 
 \textbf{Metrics and uncertainty.} Primary selection uses natural-log multiclass log loss. We also report accuracy, macro F1, per-class recall, one-vs-rest AUROC, multiclass Brier score (sum over three classes), and RPS (the mean squared error between cumulative predicted and observed probabilities at the home-win and home-win-or-draw cutoffs). Hard always-home forecasts have no assigned probability scores. Paired log-loss differences use 1,000 fixed-seed bootstrap resamples of complete match-date blocks. These intervals reflect sampling variation conditional on the fitted models; they do not eliminate dependence across dates or capture all model-selection uncertainty.
 
-\section{Results}
+\section{Experiments and analysis}
 \subsection{Development decisions}
 \begin{table}[H]\centering\small
 \caption{Development means across three seeds. Draw recall is measured under argmax classification.}
@@ -190,7 +190,9 @@ Removing shots and shots-on-target features and their missingness indicators inc
 \section{Conclusion and reproducibility}
 This project delivers a reusable, leakage-conscious soccer forecasting study with classical and neural comparisons. Logistic regression remains a strong reference, neural advantages are not established, and market probabilities remain better on the measured cohorts. The strongest lesson is methodological: preserve temporal boundaries, separate information sources, measure uncertainty, and report failure modes alongside headline accuracy.
 
-Code and aggregate evidence are available at \href{https://github.com/eltonbaidoo/EuroSoccerOutcome/tree/feat/project-update}{EuroSoccerOutcome on GitHub (project branch)}. The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. Source records, record-level predictions, and weights are not redistributed. Python dependency pins, scripts, tests, and instructions support reproduction after downloading the source data.
+Code and aggregate evidence are available at the following project-branch URL.
+\begin{center}\small\url{https://github.com/eltonbaidoo/EuroSoccerOutcome/tree/feat/project-update}\end{center}
+The frozen pre-test protocol is commit \texttt{62c4f99}; \texttt{reports/final/selection.json} and the evaluation receipt link model/input hashes to the final results. Source records, record-level predictions, and weights are not redistributed. Python dependency pins, scripts, tests, and instructions support reproduction after downloading the source data.
 
 The pipeline, evaluation, sequence-padding, calibration, and saved-artifact checks are recorded in \texttt{reports/final/test\_results.txt}.
 
